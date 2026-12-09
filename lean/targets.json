@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181343-7682-OEIS-A378258-unique-integral-solution-power-of-two-parity-and-r",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Consider the system $A=B+5A^2$, $B\\circ(A-A^2)=x$, $A=x+O(x^2)$ with $A,B\\in\\mathbb Q[[x]]$, where $(f\\circ g)(x)=f(g(x))$ (the inner series $A-A^2$ has zero constant term). Then there is exactly one normalized solution $A=\\sum_{n\\ge1}a(n)x^n$ (and $B=A-5A^2$ is then determined), and all $a(n)$ are integers. For $n\\ge1$, $a(n)$ is odd if and only if $n=2^j$ for some $j\\ge0$. For every even $n\\ge2$, $3\\mid a(n)$, and $a(n)\\equiv 3\\pmod 6$ if $n$ is a power of two, while $a(n)\\equiv0\\pmod 6$ otherwise. Consequently $a(n)\\not\\equiv1,5\\pmod 6$ for every $n>1$.",
+          "title": "OEIS A378258: unique integral solution, power-of-two parity and residues modulo 6",
+          "value": "Paul D. Hanna's OEIS entry A378258 (Comments, 3 December 2024) conjectures that the coefficients avoid residues 1 and 5 modulo 6 beyond degree one, and that an odd coefficient occurs exactly at a power-of-two index. This theorem settles both and gives the sharper even-index residues.\n\nThe solution is built as $A=C\\circ J$, $B=S$, where $C=x+C^2$ is the Catalan series, $S$ is the integral compositional square root of $5x-4C$ (so $S\\circ S=5x-4C$), and $J=S^{\\langle-1\\rangle}$. Since $S\\equiv x\\pmod 2$, one gets $A\\equiv C\\pmod 2$, and the parity of Catalan coefficients gives the power-of-two criterion. Uniqueness comes from the leading-difference lemma. A reflection argument modulo 3 then gives divisibility by 3 and the residues $3$ or $0$ modulo 6 at even indices."
+        },
+        "zh": {
+          "statement": "考虑方程组 $A=B+5A^2$，$B\\circ(A-A^2)=x$，$A=x+O(x^2)$，其中 $A,B\\in\\mathbb Q[[x]]$，$(f\\circ g)(x)=f(g(x))$（内层级数 $A-A^2$ 常数项为零）。则恰有一个规范化解 $A=\\sum_{n\\ge1}a(n)x^n$（此时 $B=A-5A^2$ 随之确定），且所有 $a(n)$ 均为整数。对 $n\\ge1$，$a(n)$ 为奇数当且仅当对某个 $j\\ge0$ 有 $n=2^j$。对每个偶数 $n\\ge2$，$3\\mid a(n)$；若 $n$ 为 2 的幂，则 $a(n)\\equiv 3\\pmod 6$，否则 $a(n)\\equiv0\\pmod 6$。因此对每个 $n>1$ 有 $a(n)\\not\\equiv1,5\\pmod 6$。",
+          "title": "OEIS A378258：唯一整系数解、2 的幂次奇偶性及模 6 剩余类",
+          "value": "Paul D. Hanna 在 OEIS A378258 的评论（2024 年 12 月 3 日）中猜想：其系数在一次项之后避开模 6 的剩余 1 和 5，且奇系数恰好出现在 2 的幂次下标处。该定理证明了这两个猜想，并给出偶数下标处更精确的剩余类。\n\n解被构造为 $A=C\\circ J$，$B=S$，其中 $C=x+C^2$ 为 Catalan 级数，$S$ 是 $5x-4C$ 的整系数复合平方根（$S\\circ S=5x-4C$），$J=S^{\\langle-1\\rangle}$。由 $S\\equiv x\\pmod 2$ 得 $A\\equiv C\\pmod 2$，再由 Catalan 系数的奇偶性得到 2 的幂判据。唯一性来自首项差引理。随后用模 3 的反射论证得到偶数下标处被 3 整除，以及模 6 余 3 或 0。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 1573..1646 sha256 6a65b182a86fa3a80e1ad25fe5ac687b9f10043ef345e93eff4f2a15dd8ba792; quote_2: bytes 2472..2920 sha256 9274667dd3547f78ba587a2e2fedb93976aa46599d79ecec7d227c9fd9719076",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23965147\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23965149\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 14395, \"sha256\": \"d5ccf55d2736bf70441c6b1b06b6d8a35cfe7f474b4f53ca60a1e2c25dc3d57b\", \"url\": \"/api/v1/collected-papers/oeis-a378258-hanna-mod-six/files/source?version=2\"}, \"work\": \"oeis-a378258-hanna-mod-six\"}",
+        "revision": "1dcd22ef4c9ad2e142220d8033759765ec2f491f",
+        "sha256": "238e6a237d2f481b20b6717a4971f5ad3f21aaf524a99d5e1a01c8f9ac610857"
+      },
+      "state": "preparing",
+      "target_digest": "873c874f8f478dcba32df9c4415f553fb869adabb4f29b435c3b709d5c87baa3"
+    }
+  }
 }
