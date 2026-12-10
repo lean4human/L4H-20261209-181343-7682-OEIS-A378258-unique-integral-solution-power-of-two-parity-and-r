@@ -24,6 +24,30 @@
           "value": "Paul D. Hanna 在 OEIS A378258 的评论（2024 年 12 月 3 日）中猜想：其系数在一次项之后避开模 6 的剩余 1 和 5，且奇系数恰好出现在 2 的幂次下标处。该定理证明了这两个猜想，并给出偶数下标处更精确的剩余类。\n\n解被构造为 $A=C\\circ J$，$B=S$，其中 $C=x+C^2$ 为 Catalan 级数，$S$ 是 $5x-4C$ 的整系数复合平方根（$S\\circ S=5x-4C$），$J=S^{\\langle-1\\rangle}$。由 $S\\equiv x\\pmod 2$ 得 $A\\equiv C\\pmod 2$，再由 Catalan 系数的奇偶性得到 2 的幂判据。唯一性来自首项差引理。随后用模 3 的反射论证得到偶数下标处被 3 整除，以及模 6 余 3 或 0。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=1$: $a(1)=1$ is odd and $1=2^0$ is a power of two; the modulo-six exclusion is only for $n>1$. $n=0$: $a(0)=0$, not covered by the parity clause ($n\\ge1$). $n=2$: $a(2)=3\\equiv3\\pmod6$.",
+        "correspondence": {
+          "conclusion": "Existence and uniqueness (of $A$; $B=A-5A^2$ is then determined) of the normalized solution; all coefficients of $A$ are integers; $a(n)$ odd exactly when $n$ is a power of two ($n\\ge1$); for even $n\\ge2$, $3\\mid a(n)$ and $a(n)\\equiv3\\pmod6$ at powers of two and $\\equiv0\\pmod6$ otherwise; $a(n)\\not\\equiv1,5\\pmod6$ for every $n>1$.",
+          "correspondence": "`hannaSystem` encodes exactly system (system): `constantCoeff A = 0 ∧ coeff 1 A = 1` is A = x + O(x^2), `A = B + 5 * A ^ 2` and `hannaComp B (A - A ^ 2) = X` are the two equations over ℚ[[x]], and `hannaComp` is the correct coefficient formula for f(g) because the inner series A − A^2 has zero constant term. The proposition asserts existence, uniqueness of A (B = A − 5A^2 is then forced), an integer representative a, parity ⇔ `∃ j, n = 2^j` for n ≥ 1, `3 ∣ a n` and `a n % 6 = 3 / 0` (Int.emod, in [0,6)) for even n ≥ 2 by power-of-two status, and `a n % 6 ≠ 1, 5` for n > 1. That is exactly Theorem 1, with the same index ranges (n ≥ 1 for parity, even n ≥ 2 for residues, n > 1 for the exclusion). The hypotheses are satisfiable by the paper's construction, so the statement is not vacuous.",
+          "definitions": "The system (system): $A=B+5A^2$, $B\\circ(A-A^2)=x$, $A=x+O(x^2)$, $A,B\\in\\mathbb Q[[x]]$. Products and powers are ordinary products of formal power series; $(f\\circ g)(x)=f(g(x))$, always with inner series of zero constant term, so $[x^n](f\\circ g)=\\sum_{k\\le n}[x^k]f\\,[x^n]g^k$. A normalized solution is a pair $(A,B)$ with $A=x+O(x^2)$ (zero constant coefficient, linear coefficient 1). $a(n)=[x^n]A$.",
+          "hypotheses": "Only the defining system with the normalization $A=x+O(x^2)$ over $\\mathbb Q$.",
+          "reviewer": "site-review-crpBZv8Zw9AdI5G8zyhLTokPiRzeP9IN9Sl9AGaYInU",
+          "scope": "Original curated target direct-82aca17b632afdc0ec6ced3f / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Consider the system $A=B+5A^2$, $B\\circ(A-A^2)=x$, $A=x+O(x^2)$ with $A,B\\in\\mathbb Q[[x]]$, where $(f\\circ g)(x)=f(g(x))$ (the inner series $A-A^2$ has zero constant term). Then there is exactly one normalized solution $A=\\sum_{n\\ge1}a(n)x^n$ (and $B=A-5A^2$ is then determined), and all $a(n)$ are integers. For $n\\ge1$, $a(n)$ is odd if and only if $n=2^j$ for some $j\\ge0$. For every even $n\\ge2$, $3\\mid a(n)$, and $a(n)\\equiv 3\\pmod 6$ if $n$ is a power of two, while $a(n)\\equiv0\\pmod 6$ otherwise. Consequently $a(n)\\not\\equiv1,5\\pmod 6$ for every $n>1$."
+        },
+        "dependencies": "Lemma leading (c2), Lemma root (c3), the Catalan series $C=x+C^2$ and its parity criterion over $\\mathbb F_2$ (Deutsch–Sagan Theorem 2.1), uniqueness of compositional inverses, and the reflection argument modulo 3.",
+        "domains": "$A,B$ range over $\\mathbb Q[[x]]$; $n,j$ over $\\mathbb N$; integer representatives $a(n)\\in\\mathbb Z$.",
+        "evidence": {
+          "audit_sha256": "28706f5edf8e64dc5dcfc22410b10bc249a9ac5ca4db6bcbf04aed83275fc39f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f0850e4eb6d3889de03cbf8923a65827f87242ff44643ec5cbfe044d7670bc09"
+        },
+        "nonvacuity": "The paper constructs the solution ($A=C\\circ J$, $B=S$ with $S\\circ S=5x-4C$), and lists the first terms $1, 3, 22, 219, 2530, 31830, 422652, 5820099$; e.g. $a(4)=219\\equiv3\\pmod 6$, $a(6)=31830\\equiv0\\pmod6$.",
+        "preparer": "site-publication-1dcd22ef4c9ad2e142220d8033759765ec2f491f",
+        "reviewer": "site-review-crpBZv8Zw9AdI5G8zyhLTokPiRzeP9IN9Sl9AGaYInU",
+        "source_sha256": "238e6a237d2f481b20b6717a4971f5ad3f21aaf524a99d5e1a01c8f9ac610857",
+        "target_digest": "873c874f8f478dcba32df9c4415f553fb869adabb4f29b435c3b709d5c87baa3"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "1dcd22ef4c9ad2e142220d8033759765ec2f491f",
         "sha256": "238e6a237d2f481b20b6717a4971f5ad3f21aaf524a99d5e1a01c8f9ac610857"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "873c874f8f478dcba32df9c4415f553fb869adabb4f29b435c3b709d5c87baa3"
     }
   }
